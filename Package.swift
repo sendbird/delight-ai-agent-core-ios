@@ -30,26 +30,22 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/sendbird/sendbird-ios-distribution",
-            exact: "1.0.4"
-        ),
-        .package(
-            url: "https://github.com/sendbird/sendbird-uikit-ios-spm",
-            from: "3.36.5"
+            from: "1.0.5"
         ),
         .package(
             url: "https://github.com/sendbird/sendbird-chat-sdk-ios",
-            from: "4.39.15"
+            from: "4.39.16"
         )
     ],
     targets: [
         .binaryTarget(
             name: "SendbirdAIAgentCore",
-            url: "https://github.com/sendbird/delight-ai-agent-core-ios/releases/download/1.24.4/SendbirdAIAgentCore.xcframework.zip",
-            checksum: "430140de3084acedf016d76308610cb9546ac773b2be33bbdebfd2080c0b10ca"
+            url: "https://github.com/sendbird/delight-ai-agent-core-ios/releases/download/1.25.0/SendbirdAIAgentCore.xcframework.zip",
+            checksum: "ad0c1e56683b44e3063296a85755fecfef92f4985bc50b23dd9e4253d52ec2db"
         ),
         .binaryTarget(
             name: "Splash",
-            url: "https://github.com/sendbird/sendbird-ios-distribution/releases/download/1.0.4/Splash.xcframework.zip",
+            url: "https://github.com/sendbird/sendbird-ios-distribution/releases/download/1.0.5/Splash.xcframework.zip",
             checksum: "8dcac6842c8be03bbedcd4f323751aa79b1186032341d9031eb89288c08df9df"
         ),
         // binaryTarget 은 의존을 선언할 수 없다. 이 빈 타깃이 대신 묶는다.
@@ -60,7 +56,7 @@ let package = Package(
                 .target(name: "Splash"),
                 .product(name: "SendbirdMarkdownUI", package: "sendbird-ios-distribution"),
                 .product(name: "SendbirdNetworkImage", package: "sendbird-ios-distribution"),
-                .product(name: "SendbirdUIMessageTemplate", package: "sendbird-uikit-ios-spm"),
+                .product(name: "SendbirdUIMessageTemplate", package: "sendbird-ios-distribution"),
                 .product(name: "SendbirdChatSDK", package: "sendbird-chat-sdk-ios")
             ],
             path: "Framework/Dependency"
